@@ -1,0 +1,40 @@
+events:
+  - name: experience.submitted
+    producer: delivery_agents
+    payload: [experience_id, project_id, actor_role, source_ref, summary, evidence_refs, tags, confidence]
+
+  - name: knowledge.candidate.created
+    producer: librarian_hand
+    payload: [candidate_id, target_layer, source_memory_refs, draft_ref, risk_level]
+
+  - name: proposal.pr.opened
+    producer: openfang
+    payload: [pr_id, target_repo, target_layer, change_class, impact_scope]
+
+  - name: state.sync.requested
+    producer: ledger_steward_hand
+    payload: [project_id, plan_id, changed_files, state_targets]
+
+  - name: state.sync.completed
+    producer: ledger_steward_hand
+    payload: [project_id, updated_assets, status]
+
+  - name: docs.public.export.requested
+    producer: release_governor_hand
+    payload: [project_id, source_version, target_view]
+
+  - name: docs.public.export.completed
+    producer: docs_pipeline
+    payload: [project_id, exported_docs, llms_txt_ref, status]
+
+  - name: edgequake.reindex.requested
+    producer: ci
+    payload: [workspace_id, version, source_refs]
+
+  - name: edgequake.reindex.completed
+    producer: reindex_job
+    payload: [workspace_id, index_version, status]
+
+  - name: rollout.notification.sent
+    producer: release_governor_hand
+    payload: [audience, layer, version, summary]

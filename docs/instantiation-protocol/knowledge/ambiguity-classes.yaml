@@ -1,0 +1,41 @@
+ambiguity_classes:
+  - id: AMB-01
+    name: 核心用户与主闭环不清
+    action: ask_user_first
+    blocking_level: high
+  - id: AMB-02
+    name: 关键业务规则或权限边界不清
+    action: ask_user_or_mark_blocking
+    blocking_level: high
+  - id: AMB-03
+    name: 设计风格偏好不清但主流程明确
+    action: resolve_via_benchmark_and_default_policy
+    blocking_level: low
+  - id: AMB-04
+    name: 数据真相源与系统边界不清
+    action: escalate_to_solution_architect
+    blocking_level: high
+  - id: AMB-05
+    name: 页面细节未定但信息架构已清
+    action: compile_ux_semantics_first
+    blocking_level: medium
+  - id: AMB-06
+    name: 宿主差异是否需要单独策略不清
+    action: benchmark_then_escalate_if_needed
+    blocking_level: medium
+  - id: AMB-07
+    name: 非功能底线未说明
+    action: apply_safe_defaults_and_mark_assumed
+    blocking_level: medium
+  - id: AMB-08
+    name: 外部依赖或三方系统边界不清
+    action: ask_user_and_record_dependency_risk
+    blocking_level: high
+  - id: AMB-09
+    name: 远期能力是否进入首版不清
+    action: default_to_later_or_out_of_scope
+    blocking_level: low
+  - id: AMB-10
+    name: 对标产品吸收方向冲突
+    action: force_single_style_anchor_and_single_mechanics_anchor
+    blocking_level: medium

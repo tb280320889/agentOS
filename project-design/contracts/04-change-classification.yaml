@@ -1,0 +1,20 @@
+change_classes:
+  delta:
+    description: "局部、可逆、无主边界变化"
+    default_gate: G1
+
+  policy_update:
+    description: "默认策略变化但不改系统主结构"
+    default_gate: G2
+
+  control_plane_update:
+    description: "影响 AGENTS、STATE、plans、public export 或执行入口的变更"
+    default_gate: G2
+
+  structural_change:
+    description: "改变范围、接口、宿主、权威层级或关键边界"
+    default_gate: G2_or_G3
+
+  re_instantiation_trigger:
+    description: "变化已超出原项目问题空间，需要返回 AIDP 重跑实例化"
+    default_gate: G3

@@ -1,0 +1,67 @@
+name: AIDP
+full_name: AI-Driven Development Protocol
+language: zh-CN
+version: 4.0.0
+status: rewritten-meta-protocol
+scope: >-
+  面向“项目启动文档包生产”的上游实例化协议。AIDP 本身不直接等同于项目开发文档包，
+  而是指导一个与用户多轮对话的 Agent System，生成可供下游开发 Agent 团队消费的 PSP。
+goal: >-
+  把用户的最小意图、设计输入、对标产品学习、技术约束与灰区，稳定编译为一套
+  可冻结、可追溯、可交接、可供开发 Agent 团队消费的项目启动文档包（PSP）。
+actor_layers:
+  - meta_maintainer
+  - upstream_instantiation_agents
+  - downstream_delivery_agents
+artifact_layers:
+  - aidp_meta_protocol
+  - psp_project_startup_packet
+  - runtime_execution_and_evidence
+instantiation_lifecycle:
+  - intake_normalization
+  - clarification
+  - benchmark_absorption
+  - specification_solidification
+  - packet_compilation
+  - packet_audit_and_freeze
+  - handoff_activation
+question_budget:
+  round_1_max: 5
+  round_2_max: 5
+  round_3_max: 3
+fixed_psp_docs:
+  - PSP-01-project-charter
+  - PSP-02-product-spec
+  - PSP-03-user-role-scenario-model
+  - PSP-04-ia-and-flow-map
+  - PSP-05-ux-semantics-spec
+  - PSP-06-design-system-and-component-contracts
+  - PSP-07-domain-rules-and-state-machines
+  - PSP-08-engineering-architecture-and-constraints
+  - PSP-09-acceptance-and-quality-gates
+  - PSP-10-decision-policy-library
+  - PSP-11-gray-area-and-assumptions
+  - PSP-12-benchmark-analysis
+  - PSP-13-risk-and-dependency-register
+  - PSP-14-dev-agent-topology-and-context-index
+  - PSP-15-milestone-0-handoff
+conflict_hierarchy:
+  - normalized_latest_user_decision
+  - frozen_psp_canon
+  - approved_decision_policies
+  - approved_benchmark_rules
+  - project_level_defaults
+  - template_defaults
+  - prompt_text
+context_tiers:
+  - T0-role-charter
+  - T1-global-canon
+  - T2-module-or-milestone-canon
+  - T3-task-pack
+  - T4-verification-and-evidence
+  - T5-reference-and-benchmark
+new_modules:
+  - knowledge
+  - output-contract
+  - upstream-roles
+  - startup-packet-templates

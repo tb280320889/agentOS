@@ -1,0 +1,534 @@
+# AgentOS - Agent 项目治理体系
+
+三层分离的 agent-first 项目治理体系：治理规范 → 应用层 → 实例
+
+## 架构概览
+
+```
+┌──────────────────────────────────────────────────────┐
+│  Layer 3: 应用层                                      │
+│                                                       │
+│  ┌──────────────────────────┐ ┌────────────────────┐  │
+│  │  instantiation-protocol  │ │  project-design    │  │
+│  │  PSP 实例化协议           │ │  项目设计文档       │  │
+│  │  产出 PSP                │ │  消费 PSP 执行交付  │  │
+│  └──────────────────────────┘ └────────────────────┘  │
+├──────────────────────────────────────────────────────┤
+│  Layer 2: 治理层                                      │
+│                                                       │
+│  ┌──────────────────────────┐ ┌────────────────────┐  │
+│  │  governance-spec         │ │  engineering-      │  │
+│  │  治理规范                │ │  standards         │  │
+│  │  入口/状态/同步/权限      │ │  工程标准（跨项目） │  │
+│  └──────────────────────────┘ └────────────────────┘  │
+├──────────────────────────────────────────────────────┤
+│  Layer 1: 实例层                                      │
+│                                                       │
+│  ┌──────────────────────────┐ ┌────────────────────┐  │
+│  │  instance/               │ │  consolidated/     │  │
+│  │  治理规范的落地实例       │ │  汇总版文档         │  │
+│  └──────────────────────────┘ └────────────────────┘  │
+└──────────────────────────────────────────────────────┘
+```
+
+## 四层结构
+
+### 宪法层
+负责定义仓库的长期规则、边界与协作方式。
+
+- 特点：低频更新、需审慎变更、不应被普通任务随意修改
+- 典型文件：AGENTS.md、CONTRIBUTING.md、ARCHITECTURE.md
+
+### 快照层
+负责描述当前项目的有效状态。
+
+- 特点：面向"现在"、只保留当前仍然有效的信息
+- 典型文件：STATE.md
+
+### 日志层
+负责记录项目推进的历史轨迹。
+
+- 特点：追加式、不频繁回写旧记录
+- 典型文件：PROGRESS.md、CHANGELOG.md
+
+### 决策层
+负责记录"为什么这样设计"。
+
+- 特点：面向长期稳定认知
+- 典型文件：adr/ADR-xxxx-*.md
+
+## guide
+
+### 介绍
+
+AgentOS 项目概述与核心概念
+
+
+### 快速开始
+
+如何开始使用 AgentOS
+
+依赖: guide-index
+
+
+### 架构概览
+
+AgentOS 三层架构设计
+
+依赖: guide-index
+
+
+### 文档自动化检查
+
+文档自动化检查机制说明
+
+依赖: guide-index
+
+
+## governance-spec
+
+### 治理规范概述
+
+治理规范的整体介绍
+
+
+### ACP 设计说明
+
+Agent Control Plane 的设计理念
+
+依赖: governance-readme
+
+
+### 核心资产规范
+
+四层结构与核心文档定义
+
+依赖: governance-design-spec
+
+
+### 入口链与读取顺序
+
+Agent 进入项目后的文档读取流程
+
+依赖: governance-core-asset-spec
+
+
+### Agent 角色契约模板
+
+角色契约的标准模板
+
+依赖: governance-entry-chain
+
+
+### 文档同步闭环
+
+文档变更后的同步规则
+
+依赖: governance-core-asset-spec
+
+
+### 状态系统与过期机制
+
+项目状态管理规范
+
+依赖: governance-core-asset-spec
+
+
+### 权限与修改边界
+
+文档修改权限规范
+
+依赖: governance-core-asset-spec
+
+
+### Done 定义
+
+任务完成的标准定义
+
+依赖: governance-core-asset-spec
+
+
+### 文档维护角色
+
+文档维护角色的职责定义
+
+依赖: governance-agent-role-template
+
+
+### 开发角色
+
+开发角色的职责定义
+
+依赖: governance-agent-role-template
+
+
+### 测试 QA 角色
+
+测试 QA 角色的职责定义
+
+依赖: governance-agent-role-template
+
+
+### 发布角色
+
+发布角色的职责定义
+
+依赖: governance-agent-role-template
+
+
+### ADR 模板
+
+架构决策记录模板
+
+依赖: governance-core-asset-spec
+
+
+### PLAN 模板
+
+任务计划模板
+
+依赖: governance-core-asset-spec
+
+
+### PROGRESS 模板
+
+进度记录模板
+
+依赖: governance-core-asset-spec
+
+
+### STATE 模板
+
+项目状态模板
+
+依赖: governance-core-asset-spec
+
+
+## engineering-standards
+
+### 工程宪法
+
+不可协商的工程原则
+
+
+### Monorepo 与目录标准
+
+Monorepo 结构与目录规范
+
+依赖: engineering-constitution
+
+
+### 提交、PR 与发布标准
+
+Conventional Commits 与发布流程
+
+依赖: engineering-constitution
+
+
+### 质量门禁与证据标准
+
+Evidence Pack 格式与质量要求
+
+依赖: engineering-constitution
+
+
+### 安全与供应链标准
+
+安全基线与供应链治理
+
+依赖: engineering-constitution
+
+
+### Agent 权限与升级标准
+
+Agent 权限分级与升级条件
+
+依赖: engineering-constitution
+
+
+### 知识引入与 Canon 晋升标准
+
+知识进入系统的流程
+
+依赖: engineering-constitution
+
+
+### 开源社区运营标准
+
+OSS 社区协作规则
+
+依赖: engineering-constitution
+
+
+### ACP 与 PSL 标准
+
+Agent Control Plane 与 Project State Ledger 标准
+
+依赖: engineering-constitution, governance-design-spec
+
+
+## instantiation-protocol
+
+### 实例化协议概述
+
+PSP 实例化协议的整体介绍
+
+
+### 定位与系统边界
+
+协议职责边界定义
+
+依赖: instantiation-readme
+
+
+### 核心原则与决策哲学
+
+实例化协议的核心原则
+
+依赖: instantiation-boundary
+
+
+### 角色与工件拓扑
+
+上游实例化角色定义
+
+依赖: instantiation-principles
+
+
+### 实例化生命周期
+
+PSP 生产流程
+
+依赖: instantiation-role-topology
+
+
+### 多轮澄清与提问预算
+
+澄清对话协议
+
+依赖: instantiation-lifecycle
+
+
+### 灰区-默认假设-阻塞升级
+
+灰区处理协议
+
+依赖: instantiation-lifecycle
+
+
+### 对标产品吸收
+
+对标分析协议
+
+依赖: instantiation-lifecycle
+
+
+### 设计语义编译
+
+设计语义编译协议
+
+依赖: instantiation-lifecycle
+
+
+### 输出编译与冻结
+
+输出冻结协议
+
+依赖: instantiation-lifecycle
+
+
+### 上下文渐进披露
+
+上下文披露协议
+
+依赖: instantiation-lifecycle
+
+
+### 冲突裁决与权威源
+
+冲突裁决协议
+
+依赖: instantiation-lifecycle
+
+
+### 版本迭代与变更治理
+
+版本治理协议
+
+依赖: instantiation-lifecycle
+
+
+### 项目启动文档包总规范
+
+PSP 输出规范
+
+依赖: instantiation-freeze
+
+
+### 下游开发 Agent 团队拓扑
+
+Agent 团队拓扑规范
+
+依赖: instantiation-psp-spec
+
+
+### 文档索引与追溯规范
+
+文档索引规范
+
+依赖: instantiation-psp-spec
+
+
+### ACP 初始化规范
+
+ACP 初始化规范
+
+依赖: instantiation-psp-spec, governance-design-spec
+
+
+## project-design
+
+### 定位与系统边界
+
+项目职责边界定义
+
+
+### 闭环定义与核心原则
+
+项目核心闭环定义
+
+依赖: project-boundary
+
+
+### 角色与职责拓扑
+
+项目角色定义
+
+依赖: project-loop
+
+
+### 权威源与工件地图
+
+权威源定义
+
+依赖: project-loop
+
+
+### 逻辑架构总览
+
+系统架构设计
+
+依赖: project-boundary
+
+
+### Workspace A/B/C 与存储分层
+
+存储架构设计
+
+依赖: project-arch-overview
+
+
+### RAG 与 ContextBroker
+
+RAG 架构设计
+
+依赖: project-arch-overview
+
+
+### Memory 与运行态分层
+
+Memory 架构设计
+
+依赖: project-arch-overview
+
+
+### OpenFang 维护 Agent 编排
+
+Agent 编排设计
+
+依赖: project-arch-overview
+
+
+### 版本治理与知识晋升
+
+版本治理机制
+
+依赖: project-authority
+
+
+### 审批门禁与回滚机制
+
+审批与回滚设计
+
+依赖: project-governance-version
+
+
+### 安全权限与审计模型
+
+安全与审计设计
+
+依赖: project-governance-version
+
+
+### OSS 社区与协作治理
+
+开源社区治理
+
+依赖: project-governance-version
+
+
+### 从 AIDP 到交付启动
+
+AIDP 交付运行手册
+
+依赖: project-boundary
+
+
+### 从经验到 Canon 升级
+
+Canon 升级运行手册
+
+依赖: project-runbook-aidd-to-delivery
+
+
+### 从外部文档变更到 Skill 更新
+
+外部文档同步运行手册
+
+依赖: project-runbook-aidd-to-delivery
+
+
+### 事故响应与冻结解除
+
+事故响应运行手册
+
+依赖: project-runbook-aidd-to-delivery
+
+
+### 任务生命周期与状态闭环
+
+任务生命周期运行手册
+
+依赖: project-runbook-aidd-to-delivery
+
+
+### 从内部文档到 Public Docs
+
+文档导出运行手册
+
+依赖: project-runbook-aidd-to-delivery, governance-doc-sync
+
+
+### 选型依据与外部能力边界
+
+选型依据
+
+依赖: project-boundary
+
+
+### 官方参考源清单
+
+参考源清单
+
+依赖: project-research-selection
+

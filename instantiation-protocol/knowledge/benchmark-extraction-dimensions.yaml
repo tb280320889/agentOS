@@ -1,0 +1,24 @@
+benchmark_dimensions:
+  - dimension: information_architecture
+    question: 这个产品如何组织主导航、二级层级、入口与返回路径？
+  - dimension: interaction_semantics
+    question: 关键任务的 Trigger、Action、Feedback 是如何设计的？
+  - dimension: state_coverage
+    question: loading、empty、error、success、permission 等状态如何被表达？
+  - dimension: density_and_hierarchy
+    question: 信息密度、分组、视觉层次、重点强调策略是什么？
+  - dimension: component_pattern
+    question: 关键组件的构成、变体、禁用条件与异常反馈是什么？
+  - dimension: trust_and_safety
+    question: 破坏性操作、权限提示、恢复路径、错误解释如何处理？
+  - dimension: cross_surface_delta
+    question: Web、桌面、移动等不同宿主之间保留了哪些一致性，做了哪些差异化？
+required_output_fields:
+  - benchmark_id
+  - product_name
+  - module_or_flow
+  - observed_pattern
+  - adopt_adapt_reject
+  - translated_project_rule
+  - reasoning
+  - confidence

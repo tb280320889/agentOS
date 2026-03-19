@@ -1,0 +1,24 @@
+# Default reviewers for the entire repository
+* @your-org/maintainers
+
+# Reviewers for governance-spec changes
+governance-spec/ @your-org/governance-team
+
+# Reviewers for engineering-standards changes
+engineering-standards/ @your-org/engineering-team
+
+# Reviewers for instantiation-protocol changes
+instantiation-protocol/ @your-org/protocol-team
+
+# Reviewers for project-design changes
+project-design/ @your-org/design-team
+
+# Reviewers for GitHub Actions and CI/CD
+.github/ @your-org/devops-team
+
+# Reviewers for documentation
+docs/ @your-org/docs-team
+
+# Reviewers for package.json and dependencies
+package.json @your-org/maintainers
+bun.lockb @your-org/maintainers

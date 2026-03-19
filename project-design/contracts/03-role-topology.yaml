@@ -1,0 +1,55 @@
+roles:
+  founder:
+    read: [A, ACP, B_curated, C, mem0_summary, evidence]
+    write: [A, ACP, B_curated, C]
+    approve: [G1, G2, G3]
+
+  delivery_cto_agent:
+    read: [A, ACP, C, B_curated, evidence]
+    write: [planning, issue_comment, evidence_summary]
+    cannot: [merge_canon, publish_public_release]
+
+  ui_agent:
+    read: [ACP, A, C, B_curated_if_needed]
+    write: [code, tests, evidence]
+    escalate_on: [rule_conflict, host_boundary_change]
+
+  platform_agent:
+    read: [ACP, A, C, B_curated_if_needed]
+    write: [code, tests, architecture_notes, evidence]
+    escalate_on: [data_truth_change, dependency_policy_change]
+
+  qa_release_agent:
+    read: [ACP, A, C, evidence]
+    write: [evidence, release_report]
+    escalate_on: [gate_failure, release_risk]
+
+  context_broker_hand:
+    read: [edgequake_acp, edgequake_a, edgequake_b_curated, edgequake_c, b_live_registry]
+    write: [context_logs]
+    cannot: [write_canon]
+
+  librarian_hand:
+    read: [mem0, evidence, issue_discussion_summaries]
+    write: [candidate_docs, proposal_drafts]
+    cannot: [merge_canon]
+
+  skill_curator_hand:
+    read: [b_live_registry, official_sources, mem0, evidence]
+    write: [b_curated_pr_draft]
+    cannot: [auto_replace_b_curated]
+
+  standards_governor_hand:
+    read: [C, A, evidence, official_governance_sources]
+    write: [c_pr_draft]
+    cannot: [auto_merge_c]
+
+  release_governor_hand:
+    read: [ACP, A, C, evidence, versions]
+    write: [release_notes_draft, notifications, public_export_request]
+    cannot: [public_release_without_gate]
+
+  ledger_steward_hand:
+    read: [ACP, A, C, B_curated, evidence, plan_state]
+    write: [state_draft, progress_log, sync_checklist, drift_report]
+    cannot: [auto_change_root_rules, auto_merge_canon]

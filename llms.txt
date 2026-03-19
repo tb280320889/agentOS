@@ -1,0 +1,72 @@
+# AgentOS - Agent 项目治理体系
+
+三层分离的 agent-first 项目治理体系：治理规范 → 应用层 → 实例
+
+## 核心模块
+
+- guide: 指南
+- governance-spec: 治理规范（跨项目可复用：入口、状态、同步、权限）
+- engineering-standards: 工程标准（跨项目可复用：Monorepo、提交、质量、安全）
+- instantiation-protocol: PSP 实例化协议（上游：如何产出项目启动包）
+- project-design: 项目设计文档（下游：本项目的架构、治理流程、运行手册）
+
+## 核心概念
+
+- 四层结构: 宪法层 → 快照层 → 日志层 → 决策层
+- Agent-first: 为 AI Agent 优化的文档结构
+- PSP: Project Starter Pack，项目启动包
+- 文档同步闭环: 确保代码变更后文档始终同步
+- 质量门禁: 证据优先于断言
+
+## 快速入口
+
+- [介绍](/guide/)
+- [治理规范概述](/governance-spec/)
+- [工程宪法](/engineering-standards/01-工程宪法)
+- [实例化协议概述](/instantiation-protocol/)
+- [定位与系统边界](/project-design/core/01-定位与系统边界)
+
+## 文档导航
+
+### 指南
+
+- [介绍](/guide/)
+- [快速开始](/guide/getting-started)
+- [架构概览](/guide/architecture)
+- [文档自动化检查](/guide/doc-automation)
+
+### 治理规范（跨项目可复用：入口、状态、同步、权限）
+
+- [治理规范概述](/governance-spec/)
+- [ACP 设计说明](/governance-spec/core/01-ACP设计说明)
+- [核心资产规范](/governance-spec/core/02-核心资产规范)
+- [入口链与读取顺序](/governance-spec/core/03-入口链与读取顺序)
+- [Agent 角色契约模板](/governance-spec/core/04-Agent角色契约模板)
+- ... 以及 12 个其他文档
+
+### 工程标准（跨项目可复用：Monorepo、提交、质量、安全）
+
+- [工程宪法](/engineering-standards/01-工程宪法)
+- [Monorepo 与目录标准](/engineering-standards/02-Monorepo与目录标准)
+- [提交、PR 与发布标准](/engineering-standards/03-提交-PR-发布标准)
+- [质量门禁与证据标准](/engineering-standards/04-质量门禁与证据标准)
+- [安全与供应链标准](/engineering-standards/05-安全与供应链标准)
+- ... 以及 4 个其他文档
+
+### PSP 实例化协议（上游：如何产出项目启动包）
+
+- [实例化协议概述](/instantiation-protocol/)
+- [定位与系统边界](/instantiation-protocol/core/01-定位与系统边界)
+- [核心原则与决策哲学](/instantiation-protocol/core/02-核心原则与决策哲学)
+- [角色与工件拓扑](/instantiation-protocol/core/03-角色与工件拓扑)
+- [实例化生命周期](/instantiation-protocol/protocol/01-实例化生命周期)
+- ... 以及 12 个其他文档
+
+### 项目设计文档（下游：本项目的架构、治理流程、运行手册）
+
+- [定位与系统边界](/project-design/core/01-定位与系统边界)
+- [闭环定义与核心原则](/project-design/core/02-闭环定义与核心原则)
+- [角色与职责拓扑](/project-design/core/03-角色与职责拓扑)
+- [权威源与工件地图](/project-design/core/04-权威源与工件地图)
+- [逻辑架构总览](/project-design/architecture/01-逻辑架构总览)
+- ... 以及 16 个其他文档

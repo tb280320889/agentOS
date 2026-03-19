@@ -1,0 +1,43 @@
+{
+  "name": "agentos",
+  "version": "1.1.0",
+  "description": "AgentOS - Agent 项目治理体系：治理规范 → 应用层 → 实例",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "preview": "turbo preview",
+    "serve:lan": "bun run docs:serve:lan",
+    "docs:dev": "bun run --filter docs dev",
+    "docs:build": "bun run --filter docs build",
+    "docs:preview": "bun run --filter docs preview",
+    "docs:serve:lan": "bun run --filter docs serve:lan",
+    "docs-compiler": "bun run scripts/docs-compiler/index.ts",
+    "docs:check": "bun run docs-compiler check",
+    "docs:sidebar": "bun run docs-compiler sidebar",
+    "docs:llms": "bun run docs-compiler llms",
+    "docs:build-all": "bun run docs-compiler build",
+    "docs:impact": "bun run docs-compiler impact",
+    "docs:graph": "bun run docs-compiler graph",
+    "docs:validate": "bun run docs-compiler validate",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "turbo build && changeset publish",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@commitlint/cli": "^19.0.0",
+    "@commitlint/config-conventional": "^19.0.0",
+    "husky": "^9.0.0",
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "bun@1.1.0",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,45 @@
+[workspace]
+# 允许在没有 Cargo.toml 的情况下运行
+allow_dirty = true
+
+[changelog]
+# Changelog 配置
+path = "CHANGELOG.md"
+# 使用 conventional commits 格式
+conventional_commits = true
+# 保护未发布的更改
+protect_breaking_commits = false
+# 自动生成 changelog
+auto_generate = true
+
+[git]
+# 提交消息格式
+commit_message = "chore(release): {{version}}"
+# 标签格式
+tag_name = "v{{version}}"
+# 标签前缀
+tag_prefix = "v"
+# 允许在没有 Cargo.toml 的情况下运行
+allow_dirty = true
+
+[packages]
+# 文档包配置
+[packages.agentos]
+# 版本更新策略
+version_update = "auto"
+# 发布到 GitHub Releases
+publish = false
+# 发布到 crates.io（仅 Rust）
+publish_no_verify = true
+# 发布到 npm（仅 JS/TS）
+publish_no_verify = true
+
+[release]
+# 自动生成 release notes
+generate_release_notes = true
+# 发布到 GitHub Releases
+publish = true
+# 发布到 crates.io（仅 Rust）
+publish_no_verify = true
+# 发布到 npm（仅 JS/TS）
+publish_no_verify = true

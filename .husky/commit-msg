@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Commit-msg hook
+# 验证 Conventional Commits 格式
+
+set -e
+
+commit_msg=$(cat "$1")
+
+# Conventional Commits 正则表达式
+pattern="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?(!)?: .{1,}"
+
+if ! echo "$commit_msg" | grep -qE "$pattern"; then
+    echo "❌ Invalid commit message format!"
+    echo ""
+    echo "Commit message must follow Conventional Commits format:"
+    echo "  <type>(<scope>): <description>"
+    echo ""
+    echo "Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
+    echo ""
+    echo "Examples:"
+    echo "  feat: add new feature"
+    echo "  fix(core): resolve issue"
+    echo "  docs: update documentation"
+    echo "  feat!: breaking change"
+    echo ""
+    exit 1
+fi
+
+echo "✓ Commit message format is valid"

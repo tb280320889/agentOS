@@ -1,0 +1,56 @@
+#!/bin/sh
+
+# Pre-commit hook
+# 运行 lint、typecheck 和文档健康检查
+
+set -e
+
+echo "Running pre-commit checks..."
+
+# 检查是否有文档相关文件变更
+DOCS_CHANGED=$(git diff --cached --name-only | grep -E "(docs/|\.vitepress|llms)" || true)
+
+if [ -n "$DOCS_CHANGED" ]; then
+    echo ""
+    echo "检测到文档变更，运行文档健康检查..."
+    
+    # 运行链接检查
+    if [ -f "scripts/check-links.sh" ]; then
+        bash scripts/check-links.sh || {
+            echo ""
+            echo "❌ 链接检查失败！请修复断开的链接。"
+            echo "运行 'bash scripts/check-links.sh' 查看详情"
+            exit 1
+        }
+    fi
+    
+    # 运行快速文档检查（不包括构建）
+    echo ""
+    echo "检查 sidebar 配置与文件映射..."
+    
+    # 检查是否有新的 md 文件但未添加到 sidebar
+    NEW_MD_FILES=$(git diff --cached --name-only --diff-filter=A | grep "\.md$" || true)
+    
+    if [ -n "$NEW_MD_FILES" ]; then
+        echo ""
+        echo "⚠️  发现新增的 markdown 文件："
+        echo "$NEW_MD_FILES"
+        echo ""
+        echo "请确保这些文件已添加到 docs/.vitepress/config.mts 的 sidebar 配置中"
+        echo ""
+        echo "是否继续提交？(y/n)"
+        read -r response
+        if [ "$response" != "y" ]; then
+            echo "提交已取消"
+            exit 1
+        fi
+    fi
+fi
+
+# 运行 lint
+bun lint
+
+# 运行 typecheck
+bun typecheck
+
+echo "✓ Pre-commit checks passed"

@@ -1,0 +1,31 @@
+policy_library:
+  scope_control:
+    default_rule: 先保证单一主闭环，再讨论横向扩展。
+    when_to_override: 当前项目被明确要求在首版支持多条并行主流程。
+  question_strategy:
+    default_rule: 只追问会改变范围、规则、验收、不可逆技术约束的问题。
+    when_to_override: 当前问题虽不改变范围，但会直接阻塞 PSP 编译。
+  benchmark_usage:
+    default_rule: 对标结果必须转译为 Adopt/Adapt/Reject 规则，不允许停留在风格评价。
+    when_to_override: 项目没有可靠对标对象，且用户已给出充分内部规范。
+  ui_semantics:
+    default_rule: 先定义页面目标、状态矩阵、关键 CTA、异常反馈，再决定是否需要 DOM 级细节。
+    when_to_override: 存在高风险复杂交互区域，且不写细粒度结构会导致实现偏差。
+  component_reuse:
+    default_rule: 至少出现第二个真实复用场景后，再提升为共享组件或抽象层。
+    when_to_override: 当前项目已明确采用成熟设计系统，且共享契约先于页面实现存在。
+  architecture_choice:
+    default_rule: 两个方案都可行时，优先选择不可逆面更小、认知成本更低的方案。
+    when_to_override: 用户明确要求长期平台化，并接受当前的架构成本。
+  cross_surface_strategy:
+    default_rule: 先统一语义与规则，再按宿主差异调整交互与布局。
+    when_to_override: 某宿主存在强限制，必须采用独立交互模型。
+  testing_floor:
+    default_rule: 核心主路径必须至少有一种快速验证方式和一种面向验收的验证方式。
+    when_to_override: 仅在早期研究型 spike 且未进入 PSP Freeze 之前可暂时降低。
+  dependency_introduction:
+    default_rule: 未证明必要前，不引入新基础设施、新服务或重型依赖。
+    when_to_override: 现有约束已证明无法满足核心目标，且替代方案有明确收益。
+  quality_gate:
+    default_rule: 没有明确不覆盖项的验收标准，视为未完成。
+    when_to_override: 无。
