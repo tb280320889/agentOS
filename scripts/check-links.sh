@@ -5,9 +5,6 @@
 
 set -e
 
-# Avoid splitting file paths/links on spaces.
-IFS=$'\n\t'
-
 # 颜色定义
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -77,7 +74,7 @@ echo ""
 echo -e "${YELLOW}2. 检查孤立文档（存在但未在 sidebar 中引用）...${NC}"
 
 # 获取所有 markdown 文件
-ALL_MD_FILES=$(rg --files "$DOCS_DIR" | sed 's|\\\\|/|g' | rg "\.md$" | sed "s|$DOCS_DIR/||;s|/index\.md$||;s|\.md$||" || true)
+ALL_MD_FILES=$(rg --files "$DOCS_DIR" | rg "\.md$" | sed "s|$DOCS_DIR/||;s|/index\.md$||;s|\.md$||" || true)
 
 # 提取配置中的所有链接（去重）
 CONFIG_LINKS=$(rg -o "link: '([^']+)'" "$CONFIG_FILE" | sed "s/link: '//;s/'//" | sort -u || true)
@@ -91,6 +88,7 @@ for md_file in $ALL_MD_FILES; do
     # 检查文件是否在配置中有引用
     if ! echo "$CONFIG_LINKS" | rg -q "^/$md_file$" && ! echo "$CONFIG_LINKS" | rg -q "^/${md_file}/"; then
         ORPHANED_FILES=$((ORPHANED_FILES + 1))
+        ISSUES+=("Orphaned file: /$md_file")
         echo -e "${YELLOW}  ⚠ /$md_file${NC}"
     fi
 done
@@ -106,7 +104,7 @@ echo -e "${YELLOW}3. 检查 markdown 内部链接...${NC}"
 INTERNAL_BROKEN=0
 
 # 检查所有 markdown 文件中的内部链接
-for md_file in $(rg --files "$DOCS_DIR" | sed 's|\\\\|/|g' | rg "\.md$"); do
+for md_file in $(rg --files "$DOCS_DIR" | rg "\.md$"); do
     # 提取 markdown 链接 [text](link)
     LINKS_IN_FILE=$(rg -o '\[([^\]]+)\]\(([^)]+)\)' "$md_file" | rg -o '\]\(([^)]+)\)' | sed 's/\](\(.*\))/\1/' || true)
     
@@ -119,30 +117,17 @@ for md_file in $(rg --files "$DOCS_DIR" | sed 's|\\\\|/|g' | rg "\.md$"); do
         # 移除锚点
         link_without_anchor="${link%%#*}"
         
-        # 如果是相对路径，转换为文档根目录下的路径
+        # 如果是相对路径，转换为绝对路径
         if [[ $link_without_anchor != /* ]]; then
+            # 获取当前文件所在目录
             dir=$(dirname "$md_file")
-            target_base="$dir/$link_without_anchor"
+            link_without_anchor="$dir/$link_without_anchor"
         else
-            target_base="$DOCS_DIR${link_without_anchor}"
+            link_without_anchor="$DOCS_DIR${link_without_anchor}"
         fi
-
-        # 统一路径分隔符
-        target_base=$(echo "$target_base" | sed 's|\\\\|/|g')
         
-        found=false
-
-        # 1) 直接文件路径
-        if [ -f "$target_base" ]; then
-            found=true
-        # 2) 不带扩展名时，尝试 .md / index.md
-        elif [[ "$target_base" != *.md ]]; then
-            if [ -f "${target_base}.md" ] || [ -f "${target_base}/index.md" ]; then
-                found=true
-            fi
-        fi
-
-        if [ "$found" = false ]; then
+        # 检查文件是否存在
+        if [ ! -f "$link_without_anchor" ]; then
             INTERNAL_BROKEN=$((INTERNAL_BROKEN + 1))
             ISSUES+=("Broken internal link in $md_file: $link")
         fi
