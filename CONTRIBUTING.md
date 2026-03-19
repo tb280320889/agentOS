@@ -10,7 +10,7 @@
 
 ### 报告问题
 
-1. 使用 [GitHub Issues](https://github.com/your-org/agentos/issues) 报告问题
+1. 使用 [GitHub Issues](https://github.com/tb280320889/agentOS/issues) 报告问题
 2. 使用 Issue 模板提供详细信息
 3. 包含复现步骤、预期行为和实际行为
 
@@ -65,7 +65,7 @@ Breaking change 必须在提交消息中明确标注。
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-org/agentos.git
+git clone https://github.com/tb280320889/agentOS.git
 cd agentos
 
 # 安装依赖
@@ -99,7 +99,7 @@ bun release
 
 ## 社区
 
-- [GitHub Discussions](https://github.com/your-org/agentos/discussions) - 设计讨论、路线图
+- [GitHub Discussions](https://github.com/tb280320889/agentOS/discussions) - 设计讨论、路线图
 - [Discord](https://discord.gg/agentos) - 实时互动
 
 ## 许可证

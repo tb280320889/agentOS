@@ -6,6 +6,9 @@ bun.lockb
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 
+# Backup
+.backup/
+
 # IDE
 .vscode/
 .idea/

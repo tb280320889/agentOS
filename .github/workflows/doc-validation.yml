@@ -1,0 +1,86 @@
+name: Documentation Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/docs-compiler/**'
+      - 'llms.txt'
+      - 'llms-full.txt'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/docs-compiler/**'
+      - 'llms.txt'
+      - 'llms-full.txt'
+
+jobs:
+  validate:
+    name: Document Validation
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+      
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      
+      - name: Validate manifest
+        run: bun docs:validate
+      
+      - name: Check link integrity
+        run: |
+          chmod +x scripts/check-links.sh
+          bash scripts/check-links.sh
+      
+      - name: Build VitePress
+        run: bun run docs:build
+      
+      - name: Verify generated files are up to date
+        run: |
+          # 检查 sidebar 是否需要更新
+          bun docs:sidebar
+          
+          # 检查 llms.txt 是否需要更新
+          bun docs:llms
+          
+          # 如果有变化，提交会失败
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "❌ Generated files are out of date!"
+            echo "Please run 'bun docs:build-all' and commit the changes."
+            git status
+            exit 1
+          fi
+      
+      - name: Impact analysis for changed files
+        if: github.event_name == 'pull_request'
+        run: |
+          # 获取变更的文件
+          CHANGED_FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep "^docs/" || true)
+          
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "📊 Changed documents:"
+            echo "$CHANGED_FILES"
+            echo ""
+            
+            # 对每个变更的文件运行影响分析
+            for file in $CHANGED_FILES; do
+              if [[ $file == docs/*.md ]]; then
+                # 从文件路径提取 docId
+                docId=$(echo "$file" | sed 's|^docs/||;s|\.md$||;s|/|-|g')
+                echo "Impact analysis for: $docId"
+                bun docs:impact "$docId" || true
+                echo ""
+              fi
+            done
+          fi

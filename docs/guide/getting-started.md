@@ -23,7 +23,7 @@ order: 2
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-org/agentos.git
+git clone https://github.com/tb280320889/agentOS.git
 cd agentos
 
 # 安装依赖
@@ -76,5 +76,3 @@ bun release
 ## 下一步
 
 - [架构概览](/guide/architecture)
-- [四层结构](/guide/four-layers)
-- [Agent 角色](/guide/agent-roles)

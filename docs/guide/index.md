@@ -6,8 +6,7 @@ canonicalPath: /guide/
 status: active
 owners:
   - docs-maintenance
-dependsOn:
-  []
+dependsOn: []
 description: "AgentOS 项目概述与核心概念"
 order: 1
 ---
@@ -26,24 +25,28 @@ AgentOS 是一个三层分离的 agent-first 项目治理体系。
 ## 四层结构
 
 ### 宪法层
+
 负责定义仓库的长期规则、边界与协作方式。
 
 - 特点：低频更新、需审慎变更、不应被普通任务随意修改
 - 典型文件：`AGENTS.md`、`CONTRIBUTING.md`、`ARCHITECTURE.md`
 
 ### 快照层
+
 负责描述当前项目的有效状态。
 
 - 特点：面向"现在"、只保留当前仍然有效的信息
 - 典型文件：`STATE.md`
 
 ### 日志层
+
 负责记录项目推进的历史轨迹。
 
 - 特点：追加式、不频繁回写旧记录
 - 典型文件：`PROGRESS.md`、`CHANGELOG.md`
 
 ### 决策层
+
 负责记录"为什么这样设计"。
 
 - 特点：面向长期稳定认知

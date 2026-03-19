@@ -1,0 +1,110 @@
+#!/bin/bash
+
+# AgentOS Docs - 统一命令入口
+# 
+# 所有文档操作都通过这个入口实现
+# Agent 只需要记住一个命令：docs
+
+set -e
+
+COMMAND=${1:-"help"}
+
+case $COMMAND in
+    # ==================== 查看命令 ====================
+    "index"|"i")
+        # 查看文档索引（无 frontmatter，节省 token）
+        bun run scripts/docs-compiler/agent-index.ts index
+        ;;
+    
+    "preview"|"p")
+        # 预览文档内容（无 frontmatter）
+        DOC_ID=$2
+        if [ -z "$DOC_ID" ]; then
+            echo "Usage: docs preview <docId>"
+            exit 1
+        fi
+        bun run scripts/docs-compiler/agent-index.ts preview "$DOC_ID"
+        ;;
+    
+    "graph"|"g")
+        # 查看依赖图
+        bun docs:graph
+        ;;
+    
+    "impact"|"im")
+        # 分析变更影响
+        DOC_ID=$2
+        if [ -z "$DOC_ID" ]; then
+            echo "Usage: docs impact <docId>"
+            exit 1
+        fi
+        bun docs:impact "$DOC_ID"
+        ;;
+    
+    # ==================== 编辑命令 ====================
+    "new"|"n")
+        # 创建新文档
+        shift
+        bun docs:new "$@"
+        ;;
+    
+    "move"|"m")
+        # 移动文档
+        shift
+        bun docs:move "$@"
+        ;;
+    
+    "deprecate"|"d")
+        # 废弃文档
+        shift
+        bun docs:deprecate "$@"
+        ;;
+    
+    # ==================== 验证命令 ====================
+    "validate"|"v")
+        # 验证文档一致性
+        bun docs:validate
+        ;;
+    
+    "build"|"b")
+        # 完整构建
+        bun docs:build-all
+        ;;
+    
+    "check"|"c")
+        # 运行所有检查
+        echo "Running all checks..."
+        bun docs:validate
+        bash scripts/check-links.sh
+        echo "✓ All checks passed"
+        ;;
+    
+    # ==================== 其他命令 ====================
+    "help"|"h"|*)
+        echo "AgentOS Docs - 统一命令入口"
+        echo ""
+        echo "查看命令:"
+        echo "  index, i              查看文档索引（无 frontmatter）"
+        echo "  preview, p <docId>    预览文档内容（无 frontmatter）"
+        echo "  graph, g              查看依赖图"
+        echo "  impact, im <docId>    分析变更影响"
+        echo ""
+        echo "编辑命令:"
+        echo "  new, n <docId> <title> <module>"
+        echo "                        创建新文档"
+        echo "  move, m <docId> <newPath>"
+        echo "                        移动文档"
+        echo "  deprecate, d <docId> [replacement]"
+        echo "                        废弃文档"
+        echo ""
+        echo "验证命令:"
+        echo "  validate, v           验证文档一致性"
+        echo "  build, b              完整构建"
+        echo "  check, c              运行所有检查"
+        echo ""
+        echo "示例:"
+        echo "  docs index            # 查看文档索引"
+        echo "  docs preview guide-index  # 预览指南文档"
+        echo "  docs new test-doc \"测试文档\" guide  # 创建新文档"
+        ;;
+esac

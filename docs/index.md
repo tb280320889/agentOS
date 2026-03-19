@@ -14,7 +14,7 @@ hero:
       link: /guide/getting-started
     - theme: alt
       text: 在 GitHub 上查看
-      link: https://github.com/your-org/agentos
+      link: https://github.com/tb280320889/agentOS
 
 features:
   - icon: 📋
@@ -71,7 +71,7 @@ features:
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-org/agentos.git
+git clone https://github.com/tb280320889/agentOS.git
 cd agentos
 
 # 安装依赖
@@ -86,4 +86,4 @@ bun serve:lan
 
 ## 参与贡献
 
-欢迎贡献！请查看 [贡献指南](/contributing) 了解详情。
+欢迎贡献！请查看 [贡献指南](https://github.com/tb280320889/agentOS/blob/main/CONTRIBUTING.md) 了解详情。

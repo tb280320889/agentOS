@@ -37,7 +37,7 @@ export default defineConfig({
     sidebar,
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/your-org/agentos' },
+      { icon: 'github', link: 'https://github.com/tb280320889/agentOS' },
     ],
 
     footer: {

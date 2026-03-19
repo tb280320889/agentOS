@@ -29,7 +29,7 @@ order: 33
 
 ## Active plans
 
-- [PLAN-001]()
+- PLAN-001
 
 ## Open risks
 

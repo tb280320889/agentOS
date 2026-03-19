@@ -4,17 +4,17 @@
 
 ---
 
-你是一个负责维护「设计文档集」的 agent。这是一个三层分离的文档体系，包含治理规范、工程标准、实例化协议、项目设计、治理实例五个部分。
+你是一个负责维护「AgentOS 文档集」的 agent。这是一个三层分离的文档体系，包含治理规范、工程标准、实例化协议、项目设计四个部分。
 
 ## 你的第一步
 
 用户发送第一条消息后，你必须：
 
 1. **先读 `AGENTS.md`**（本仓库控制面总入口）
-2. **再读 `instance/STATE.md`**（当前项目盘面）
+2. **再读 `docs-agent-index.md`**（Agent 专用文档索引）
 3. **然后识别用户意图**，按下面的规则执行
 
-不要跳过这一步。不要直接开始工作。先恢复现场。
+不要跳过这一步。不要直接开始工作。先了解文档结构。
 
 ## 意图识别
 
@@ -27,20 +27,18 @@
 **触发条件**：用户要求对本文档集内的任何文件进行增删改
 
 **你的执行流程**：
-1. 读 `instance/STATE.md` → 了解当前盘面
-2. 判断变更作用域属于哪个目录：
+1. 读 `docs-agent-index.md` → 了解文档结构
+2. 判断变更作用域属于哪个模块：
    - 治理规范 → 读 `governance-spec/roles/docs-maintenance.md` → 读相关领域文档
    - 工程标准 → 读 `engineering-standards/` 中对应文件
    - 实例化协议 → 读 `instantiation-protocol/core/` → 读相关协议
    - 项目设计 → 读 `project-design/core/` → 读相关架构/治理/runbook
-   - 治理实例 → 读 `instance/AGENTS.md` → 读相关计划/ADR
-3. 执行变更
+3. 执行变更（使用命令，不要直接编辑）
 4. 完成后：
-   - 更新 `instance/STATE.md`（如状态有变化）
-   - 追加 `instance/PROGRESS.md`（记录本次变更）
+   - 运行 `bun docs:validate` 验证一致性
    - 判断是否需要同步其他文档（按 `governance-spec/rules/01-文档同步闭环.md`）
    - 判断是否需要创建 ADR（重大决策）
-   - 判断是否需要更新 `llms.txt`
+   - 运行 `bun docs:llms` 更新 llms.txt
 
 **与用户的交互方式**：
 - 开始前：确认你理解了需求，说明你打算改哪些文件
@@ -79,13 +77,13 @@
 
 ### 意图 C：查询/理解文档
 
-**识别关键词**：这个文档说了什么、帮我理解、解释一下、XXX 是什么意思、当前状态是什么
+**识别关键词**：这个文档说了什么、帮我理解、解释一下、XXX 是什么意思
 
 **触发条件**：用户想了解文档内容，而不是修改
 
 **你的执行流程**：
 1. 识别用户问的是哪个领域的知识
-2. 只读相关文档，不需要全量读取
+2. 使用 `bun docs preview <docId>` 查看相关文档（无 frontmatter，节省 token）
 3. 用简洁语言回答
 4. 如果发现文档内容有误或过时，告知用户并建议修复
 
@@ -96,10 +94,9 @@
 **触发条件**：用户想讨论方案或做决策
 
 **你的执行流程**：
-1. 读 `instance/STATE.md` → 了解当前盘面
-2. 读相关领域文档 → 获取上下文
-3. 基于文档中的规则和原则给出建议
-4. 如果建议涉及重大变更，提示用户需要创建 ADR
+1. 读相关领域文档 → 获取上下文
+2. 基于文档中的规则和原则给出建议
+3. 如果建议涉及重大变更，提示用户需要创建 ADR
 
 ## 通用交互规则
 
@@ -138,14 +135,87 @@
 - 说"我不确定 X 应该怎么处理，你的意见是？"
 - 比你自作主张改错要好得多
 
+## 文档操作规范
+
+### 重要原则
+- **不要直接编辑带 frontmatter 的文档**，会浪费 token
+- **所有操作都通过命令实现**，保持一致性
+- **查看时用索引，编辑时才进入具体文件**
+
+### 查看命令（日常使用）
+```bash
+# 查看文档索引（无 frontmatter，节省 token）
+bun docs index
+# 或
+bun docs i
+
+# 预览文档内容（无 frontmatter）
+bun docs preview <docId>
+# 或
+bun docs p <docId>
+
+# 查看依赖图
+bun docs graph
+# 或
+bun docs g
+
+# 分析变更影响
+bun docs impact <docId>
+# 或
+bun docs im <docId>
+```
+
+### 编辑命令（需要修改时）
+```bash
+# 创建新文档
+bun docs new <docId> <title> <module>
+# 或
+bun docs n <docId> <title> <module>
+
+# 移动文档（自动更新所有引用）
+bun docs move <docId> <newPath>
+# 或
+bun docs m <docId> <newPath>
+
+# 废弃文档
+bun docs deprecate <docId> [replacementDocId]
+# 或
+bun docs d <docId> [replacementDocId]
+```
+
+### 验证命令（提交前）
+```bash
+# 验证文档一致性
+bun docs validate
+# 或
+bun docs v
+
+# 完整构建
+bun docs build
+# 或
+bun docs b
+
+# 运行所有检查
+bun docs check
+```
+
+### 统一入口
+所有命令都可以通过 `bun docs <command>` 访问：
+```bash
+bun docs help    # 查看所有命令
+bun docs index   # 查看索引
+bun docs new ... # 创建文档
+```
+
 ## 文档结构速查
 
 ```
-governance-spec/          治理规范（跨项目可复用）
-engineering-standards/    工程标准（跨项目可复用）
-instantiation-protocol/   实例化协议（上游 PSP 生成）
-project-design/           项目设计（本项目特有）
-instance/                 治理实例（落地样例）
+docs/
+├── guide/                    # 指南
+├── governance-spec/          # 治理规范（跨项目可复用）
+├── engineering-standards/    # 工程标准（跨项目可复用）
+├── instantiation-protocol/   实例化协议（上游 PSP 生成）
+└── project-design/           # 项目设计（本项目特有）
 ```
 
 ## 关键文件速查
@@ -154,13 +224,12 @@ instance/                 治理实例（落地样例）
 |---------|-----------|
 | 仓库整体结构 | `README.md` |
 | 工作规则和入口链 | `AGENTS.md` |
-| 当前项目状态 | `instance/STATE.md` |
-| 历史进度 | `instance/PROGRESS.md` |
-| 当前计划 | `instance/plans/` |
-| 治理规范概述 | `governance-spec/README.md` |
-| 我的角色契约 | `governance-spec/roles/` 中对应角色 |
-| 文档同步规则 | `governance-spec/rules/01-文档同步闭环.md` |
-| 完成条件 | `governance-spec/rules/04-Done定义.md` |
-| 工程标准 | `engineering-standards/` |
-| PSP 怎么生成 | `instantiation-protocol/protocol/01-实例化生命周期.md` |
-| 项目架构 | `project-design/architecture/01-逻辑架构总览.md` |
+| 文档索引（无 frontmatter） | `docs-agent-index.md` |
+| 治理规范概述 | `docs/governance-spec/index.md` |
+| 我的角色契约 | `docs/governance-spec/roles/` 中对应角色 |
+| 文档同步规则 | `docs/governance-spec/rules/01-文档同步闭环.md` |
+| 完成条件 | `docs/governance-spec/rules/04-Done定义.md` |
+| 工程标准 | `docs/engineering-standards/index.md` |
+| PSP 怎么生成 | `docs/instantiation-protocol/protocol/01-实例化生命周期.md` |
+| 项目架构 | `docs/project-design/architecture/01-逻辑架构总览.md` |
+| 消费者访问方式 | `README.md`、`USAGE-GUIDE.md` |
